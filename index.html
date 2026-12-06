@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Molecular Property Prediction</title>
+
+    <script src="https://unpkg.com/@rdkit/rdkit/dist/RDKit_minimal.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px #0001;
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f0f5ff;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        #structure {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Screening of drug-related visual injury</h1>
+
+    <p>ExtraTrees Regression</p>
+
+    <label>Input SMILES</label>
+
+    <input
+        id="smiles"
+        value="CCO"
+        placeholder="Enter SMILES..."
+    >
+
+    <button id="predictBtn" onclick="predict()">
+        Predict
+    </button>
+
+    <div id="structure"></div>
+
+    <div id="result">
+        Waiting for prediction...
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
