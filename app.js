@@ -15,7 +15,7 @@ async function initialize() {
         RDKit = await initRDKitModule();
         console.log("RDKit initialized successfully.");
 
-        const response = await fetch("./model.json");
+        const response = await fetch("./model.json", { cache: "no-store" });
         if (!response.ok) {
             throw new Error("无法加载 model.json");
         }
