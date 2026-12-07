@@ -50,11 +50,12 @@ function smilesToFingerprint(smiles) {
     }
 
     try {
-        // Deployment model uses standard Morgan2 (RDKit.js does not expose
-        // the feature-invariant FeatMorgan2 used by the paper model).
+        // FeatMorgan2: pharmacophore-invariant Morgan (FCFP4).
+        // Requires the locally built RDKit WASM with useFeatures support.
         const featMorgan = mol.get_morgan_fp(JSON.stringify({
             radius: 2,
-            nBits: FEATMORGAN_BITS
+            nBits: FEATMORGAN_BITS,
+            useFeatures: true
         }));
         const maccs = mol.get_maccs_fp();
 

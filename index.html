@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Screening of drug-related visual injury</title>
 
-    <script src="https://unpkg.com/@rdkit/rdkit@2026.9.3/dist/RDKit_minimal.js"></script>
+    <script src="./dist/RDKit_minimal.js"></script>
 
     <style>
         body {
@@ -140,10 +140,9 @@
 
     <h1>Screening of drug-related visual injury</h1>
 
-    <p>ExtraTrees Classifier · Morgan2 + MACCS</p>
+    <p>ExtraTrees Classifier · FeatMorgan2 + MACCS</p>
     <p class="note">
-        Web deployment model uses standard Morgan2 + MACCS;
-        the paper's final model uses FeatMorgan2 + MACCS.
+        Uses a locally built RDKit WASM with FeatMorgan2 (FCFP4) support.
     </p>
 
     <label>Input SMILES</label>
