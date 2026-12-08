@@ -178,8 +178,7 @@ function predict() {
 
         document.getElementById("result").innerHTML =
             `<b>P(ADR-positive):</b> ${(pPos * 100).toFixed(2)}%<br>` +
-            `<b>Prediction:</b> ${label} ` +
-            `(threshold ${threshold})`;
+            `<b>Prediction:</b> ${label} `   ;
 
         renderChart(pNeg, pPos, threshold);
 
