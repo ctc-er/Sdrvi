@@ -1,6 +1,7 @@
 
 let RDKit = null;
 let model = null;
+let composer = null;
 
 const FEATMORGAN_BITS = 2048;
 const MACCS_BITS = 167;
@@ -154,6 +155,63 @@ function renderChart(pNeg, pPos, threshold) {
             no positive-class evidence; it is not a calibrated zero risk.
         </div>
     `;
+}
+
+// ---------- Kekule.js structure editor ----------
+function openDrawModal() {
+    if (typeof Kekule === "undefined") {
+        alert("Kekule.js 未加载，请检查 CDN 网络。");
+        return;
+    }
+
+    const modal = document.getElementById("drawModal");
+    modal.hidden = false;
+
+    if (!composer) {
+        composer = new Kekule.Editor.Composer(
+            document.getElementById("kekule-editor")
+        );
+        composer.setDimension("100%", "420px");
+    }
+
+    const smiles = document.getElementById("smiles").value.trim();
+    if (smiles) {
+        try {
+            const mol = Kekule.IO.loadFormatData(smiles, "smi");
+            if (mol) composer.setChemObj(mol);
+        } catch (e) {
+            console.warn("Cannot load SMILES into editor:", e);
+        }
+    }
+
+    // The modal is initially hidden; resize after it becomes visible.
+    setTimeout(() => composer.setDimension("100%", "420px"), 50);
+}
+
+function closeDrawModal() {
+    document.getElementById("drawModal").hidden = true;
+}
+
+function useDrawing() {
+    try {
+        if (!composer) {
+            throw new Error("Editor is not ready");
+        }
+        const mols = composer.exportObjs(Kekule.Molecule);
+        if (!mols || mols.length === 0) {
+            throw new Error("Please draw a molecule first");
+        }
+        const smiles = Kekule.IO.saveFormatData(mols[0], "smi");
+        if (!smiles) {
+            throw new Error("Could not generate SMILES");
+        }
+        document.getElementById("smiles").value = smiles;
+        closeDrawModal();
+        predict();
+    } catch (e) {
+        alert("Draw error: " + e.message);
+        console.error(e);
+    }
 }
 
 // 主预测函数
