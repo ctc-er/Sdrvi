@@ -114,25 +114,44 @@ function extraTreesProbability(features) {
 function renderChart(pNeg, pPos, threshold) {
     const chart = document.getElementById("chart");
     chart.hidden = false;
+
+    const ticks = [100, 80, 60, 40, 20, 0];
+    const bars = [
+        { label: "Negative", value: pNeg, cls: "neg" },
+        { label: "Positive (ADR)", value: pPos, cls: "pos" }
+    ];
+    const grid = ticks.map(v =>
+        `<div class="gridline" style="bottom:${v}%"></div>`
+    ).join("");
+
     chart.innerHTML = `
-        <div class="bar-row">
-            <span class="bar-label">Negative</span>
-            <div class="bar-track">
-                <div class="bar neg" style="width:${pNeg * 100}%"></div>
-            </div>
-            <span class="bar-value">${(pNeg * 100).toFixed(1)}%</span>
+        <div class="chart-title">Prediction Probability Distribution</div>
+        <div class="chart-subtitle">
+            Predicted probabilities for ADR outcome · threshold ${threshold}
         </div>
-        <div class="bar-row">
-            <span class="bar-label">Positive (ADR)</span>
-            <div class="bar-track">
-                <div class="bar pos" style="width:${pPos * 100}%"></div>
-                <div class="threshold-line" style="left:${threshold * 100}%"></div>
+        <div class="y-axis-title">Probability (%)</div>
+        <div class="vchart">
+            <div class="y-axis">
+                ${ticks.map(v => `<span>${v}</span>`).join("")}
             </div>
-            <span class="bar-value">${(pPos * 100).toFixed(1)}%</span>
+            <div class="plot">
+                ${grid}
+                <div class="bars">
+                    ${bars.map(b => `
+                        <div class="bar-col">
+                            <div class="bar-value">${(b.value * 100).toFixed(1)}%</div>
+                            <div class="bar ${b.cls}" style="height:${b.value * 100}%"></div>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        </div>
+        <div class="x-labels">
+            ${bars.map(b => `<span>${b.label}</span>`).join("")}
         </div>
         <div class="threshold-note">
-            Decision threshold: ${threshold}
-            (positive if the bar reaches the line)
+            Positive if probability ≥ ${threshold}. P=0 means the model found
+            no positive-class evidence; it is not a calibrated zero risk.
         </div>
     `;
 }

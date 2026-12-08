@@ -68,60 +68,108 @@
             margin-top: 18px;
         }
 
-        .bar-row {
+        .chart-title {
+            font-size: 16px;
+            color: #243b64;
+            margin-bottom: 2px;
+        }
+
+        .chart-subtitle {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .y-axis-title {
+            font-size: 11px;
+            color: #64748b;
+            margin: 0 0 4px 44px;
+        }
+
+        .vchart {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 8px 0;
+            gap: 8px;
         }
 
-        .bar-label {
-            width: 130px;
-            font-size: 14px;
-            color: #334155;
+        .y-axis {
+            width: 36px;
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 11px;
+            color: #64748b;
         }
 
-        .bar-track {
+        .plot {
             position: relative;
             flex: 1;
-            height: 22px;
-            background: #e5e7eb;
-            border-radius: 6px;
-            overflow: hidden;
+            height: 240px;
+            border-left: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .gridline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .bars {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 30px;
+        }
+
+        .bar-col {
+            width: 80px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .bar-value {
+            font-size: 12px;
+            margin-bottom: 4px;
+            color: #1e293b;
+            font-variant-numeric: tabular-nums;
         }
 
         .bar {
-            height: 100%;
-            border-radius: 6px;
-            transition: width .35s ease;
+            width: 100%;
+            min-height: 2px;
+            background: #1e3a8a;
+            transition: height .35s ease;
         }
 
         .bar.neg {
             background: #64748b;
         }
 
-        .bar.pos {
-            background: #dc2626;
+        .x-labels {
+            display: flex;
+            justify-content: space-around;
+            padding: 0 30px 0 44px;
+            margin-top: 8px;
         }
 
-        .bar-value {
-            width: 64px;
-            text-align: right;
-            font-size: 14px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .threshold-line {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: #111;
-            opacity: .7;
+        .x-labels span {
+            font-size: 11px;
+            color: #334155;
+            transform: rotate(-25deg);
+            transform-origin: top left;
+            white-space: nowrap;
         }
 
         .threshold-note {
-            margin-top: 6px;
+            margin-top: 10px;
             font-size: 12px;
             color: #64748b;
         }
@@ -167,7 +215,7 @@
 
 </div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 
 </body>
 </html>
