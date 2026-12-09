@@ -176,9 +176,19 @@ function openDrawModal() {
 
     const smiles = document.getElementById("smiles").value.trim();
     if (smiles) {
+        // Kekule's SMILES reader may not be registered in the min bundle;
+        // parse with RDKit.js and hand Kekule a MOL block instead.
         try {
-            const mol = Kekule.IO.loadFormatData(smiles, "smi");
-            if (mol) composer.setChemObj(mol);
+            const rdMol = RDKit.get_mol(smiles);
+            if (rdMol) {
+                try {
+                    const molblock = rdMol.get_molblock();
+                    const kMol = Kekule.IO.loadFormatData(molblock, "mol");
+                    if (kMol) composer.setChemObj(kMol);
+                } finally {
+                    rdMol.delete();
+                }
+            }
         } catch (e) {
             console.warn("Cannot load SMILES into editor:", e);
         }
